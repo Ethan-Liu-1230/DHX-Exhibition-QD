@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>烟台市大合兴织带有限公司 B3-560 展位方案</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #19a67a;
+      --green-dark: #0c7d5d;
+      --blue: #0b467d;
+      --ink: #102235;
+      --muted: #607184;
+      --line: #d7e0e8;
+      --panel: #ffffff;
+      --bg: #eef3f6;
+      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .page {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      width: 100%;
+      height: 100%;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 72px;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(25, 47, 74, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+
+    .title {
+      min-width: 260px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--blue);
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.2;
+      letter-spacing: 0;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .subtitle {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button,
+    a.open {
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0 16px;
+      background: #fff;
+      color: var(--ink);
+      font: 700 14px/1 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      letter-spacing: 0;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    button:hover,
+    a.open:hover {
+      border-color: var(--green);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green-dark);
+      box-shadow: 0 8px 18px rgba(25, 166, 122, 0.22);
+    }
+
+    a.open {
+      color: var(--blue);
+      background: #f7fbff;
+    }
+
+    main {
+      position: relative;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: #eef2f4;
+    }
+
+    .hint {
+      position: absolute;
+      right: 18px;
+      bottom: 16px;
+      z-index: 2;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--muted);
+      border: 1px solid rgba(215, 224, 232, 0.9);
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(25, 47, 74, 0.08);
+      pointer-events: none;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        align-items: flex-start;
+        flex-direction: column;
+        min-height: 124px;
+        padding: 12px;
+      }
+
+      .title,
+      h1,
+      .subtitle {
+        min-width: 0;
+        white-space: normal;
+      }
+
+      .tabs {
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      button,
+      a.open {
+        flex: 1 1 74px;
+        min-width: 72px;
+        padding: 0 10px;
+      }
+
+      .hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="title">
+        <h1>烟台市大合兴织带有限公司 展位方案</h1>
+        <div class="subtitle">B3-560 · 6m x 6m x 3.5m · 3D浏览展示</div>
+      </div>
+      <nav class="tabs" aria-label="方案选择">
+        <button class="active" type="button" data-src="scheme-a/index.html">方案A</button>
+        <button type="button" data-src="scheme-b/index.html">方案B</button>
+        <button type="button" data-src="scheme-c/index.html">方案C</button>
+        <button type="button" data-src="scheme-d/index.html">方案D</button>
+        <a class="open" id="openCurrent" href="scheme-a/index.html" target="_blank" rel="noopener">新窗口打开</a>
+      </nav>
+    </header>
+    <main>
+      <iframe id="viewer" title="展位3D方案" src="scheme-a/index.html"></iframe>
+      <div class="hint">可在模型内拖拽旋转、缩放查看细节</div>
+    </main>
+  </div>
+
+  <script>
+    const viewer = document.getElementById("viewer");
+    const openCurrent = document.getElementById("openCurrent");
+    const buttons = Array.from(document.querySelectorAll("button[data-src]"));
+
+    function setScheme(button) {
+      buttons.forEach((item) => item.classList.toggle("active", item === button));
+      const src = button.dataset.src;
+      viewer.src = src;
+      openCurrent.href = src;
+    }
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => setScheme(button));
+    });
+  </script>
+</body>
+</html>

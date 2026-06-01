@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>方案B - 烟台市大合兴织带有限公司 B3-560 展位 3D 模型</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #17a773;
+      --green-dark: #0d815c;
+      --ink: #17212b;
+      --muted: #6a7280;
+      --line: #d7dde5;
+      --panel: rgba(255, 255, 255, 0.9);
+      --shadow: 0 12px 36px rgba(22, 33, 43, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", Arial, sans-serif;
+      color: var(--ink);
+      background: #eef2f4;
+    }
+
+    #app {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+    }
+
+    #scene {
+      position: absolute;
+      inset: 0;
+      background: #eef2f4;
+    }
+
+    .toolbar {
+      position: absolute;
+      z-index: 5;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .brand,
+    .controls,
+    .scale-panel,
+    .status {
+      pointer-events: auto;
+      border: 1px solid rgba(215, 221, 229, 0.88);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .brand {
+      min-width: 260px;
+      max-width: min(520px, 48vw);
+      padding: 12px 16px;
+      border-radius: 8px;
+      line-height: 1.25;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      max-width: min(660px, 52vw);
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    button,
+    label.toggle {
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font: 700 13px/1 "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button {
+      min-width: 56px;
+      padding: 0 12px;
+      cursor: pointer;
+    }
+
+    button:hover,
+    label.toggle:hover {
+      border-color: var(--green);
+      color: var(--green-dark);
+    }
+
+    button.active {
+      border-color: var(--green);
+      background: var(--green);
+      color: #fff;
+    }
+
+    label.toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    label.toggle input {
+      accent-color: var(--green);
+    }
+
+    .scale-panel {
+      position: absolute;
+      z-index: 5;
+      left: 18px;
+      bottom: 18px;
+      width: min(420px, calc(100vw - 36px));
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #34404c;
+    }
+
+    .scale-panel strong {
+      color: var(--green-dark);
+    }
+
+    .status {
+      position: absolute;
+      z-index: 6;
+      right: 18px;
+      bottom: 18px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #34404c;
+      font-size: 13px;
+    }
+
+    .status.ready {
+      color: var(--green-dark);
+    }
+
+    @media (max-width: 820px) {
+      .toolbar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand,
+      .controls {
+        max-width: none;
+        width: 100%;
+      }
+
+      .controls {
+        justify-content: flex-start;
+      }
+
+      .scale-panel {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+      }
+
+      .status {
+        display: none;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="app">
+    <div id="scene" aria-label="展位 3D 模型"></div>
+
+    <div class="toolbar">
+      <div class="brand">
+        展位 3D 模型 · 方案B
+        <span>烟台市大合兴织带有限公司 · B3-560</span>
+      </div>
+      <div class="controls" aria-label="视角与显示控制">
+        <button type="button" data-view="front" class="active">正面</button>
+        <button type="button" data-view="corner">斜角</button>
+        <button type="button" data-view="top">俯视</button>
+        <button type="button" data-view="free">自由</button>
+        <button type="button" data-view="inside">人视角</button>
+        <label class="toggle"><input id="lightsToggle" type="checkbox" checked />灯光</label>
+        <label class="toggle"><input id="dimsToggle" type="checkbox" checked />尺寸</label>
+        <button type="button" id="resetBtn">重置</button>
+      </div>
+    </div>
+
+    <div class="scale-panel">
+      <strong>展位</strong> 6m x 6m x 3.5m&nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>背墙</strong> 6m x 2.5m&nbsp;&nbsp;|&nbsp;&nbsp;
+      <strong>展架</strong> 两侧各 4 个，1.22m 宽，前三个带发光灯箱
+    </div>
+    <div id="status" class="status">正在加载模型...</div>
+  </main>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+    const booth = {
+      width: 6,
+      depth: 6,
+      height: 3.5,
+      backWallHeight: 2.5,
+      rackLength: 1.22,
+      rackDepth: 0.36,
+      rackHeight: 1.65,
+      rackGap: 0.05,
+      lightboxDepth: 0.15,
+      lightboxHeight: 0.3,
+      counterLength: 1.2,
+      counterDepth: 0.4,
+      counterHeight: 0.9,
+      fasciaHeight: 0.78,
+      fasciaCenterY: 3.07
+    };
+    const brandBlue = "#0b3f78";
+
+    const sceneHost = document.getElementById("scene");
+    const statusEl = document.getElementById("status");
+    const lightsToggle = document.getElementById("lightsToggle");
+    const dimsToggle = document.getElementById("dimsToggle");
+    const viewButtons = Array.from(document.querySelectorAll("[data-view]"));
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xeef2f4);
+    scene.fog = new THREE.Fog(0xeef2f4, 9, 18);
+
+    const camera = new THREE.PerspectiveCamera(42, sceneHost.clientWidth / sceneHost.clientHeight, 0.05, 80);
+    camera.position.set(5.8, 3.2, 6.4);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(sceneHost.clientWidth, sceneHost.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.32;
+    sceneHost.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.45, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.075;
+    controls.enablePan = true;
+    controls.maxDistance = 12;
+    controls.minDistance = 2.2;
+    controls.maxPolarAngle = Math.PI * 0.48;
+    controls.update();
+    renderer.domElement.tabIndex = 0;
+
+    const loadingManager = new THREE.LoadingManager(() => {
+      statusEl.textContent = "模型已加载";
+      statusEl.classList.add("ready");
+      window.__boothReady = true;
+      setTimeout(() => statusEl.style.opacity = "0", 1800);
+    });
+
+    const textureLoader = new THREE.TextureLoader(loadingManager);
+    const maxAnisotropy = renderer.capabilities.getMaxAnisotropy();
+    const backWallTexture = textureLoader.load("assets/backwall.jpg");
+    backWallTexture.colorSpace = THREE.SRGBColorSpace;
+    backWallTexture.anisotropy = maxAnisotropy;
+    const pullupBannerTexture = textureLoader.load("assets/pullup-banner.jpg");
+    pullupBannerTexture.colorSpace = THREE.SRGBColorSpace;
+    pullupBannerTexture.anisotropy = maxAnisotropy;
+
+    const materials = {
+      floor: new THREE.MeshStandardMaterial({ color: 0xb7babd, roughness: 0.94, metalness: 0 }),
+      floorLine: new THREE.LineBasicMaterial({ color: 0x18a678, transparent: true, opacity: 0.8 }),
+      wallWhite: new THREE.MeshStandardMaterial({ color: 0xf7f8f6, roughness: 0.62 }),
+      aluminum: new THREE.MeshStandardMaterial({ color: 0xdfe3e6, roughness: 0.32, metalness: 0.48 }),
+      darkRack: new THREE.MeshStandardMaterial({ color: 0x090b0e, roughness: 0.48, metalness: 0.15 }),
+      rackEdge: new THREE.MeshStandardMaterial({ color: 0x14171b, roughness: 0.38, metalness: 0.35 }),
+      hook: new THREE.MeshStandardMaterial({ color: 0xd9dde0, roughness: 0.22, metalness: 0.72 }),
+      lightBoxShell: new THREE.MeshStandardMaterial({ color: 0xf2f5f2, roughness: 0.28, metalness: 0.02 }),
+      lightBoxFace: new THREE.MeshStandardMaterial({
+        color: 0xf8fff7,
+        emissive: 0xffffff,
+        emissiveIntensity: 1.75,
+        roughness: 0.08,
+        metalness: 0.02
+      }),
+      counter: new THREE.MeshStandardMaterial({ color: 0xf4f7f8, roughness: 0.48, metalness: 0.04 }),
+      counterTop: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.38, metalness: 0.02 }),
+      frameWhite: new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.32, metalness: 0.12 }),
+      lampBlack: new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 0.42, metalness: 0.18 }),
+      bannerImage: new THREE.MeshStandardMaterial({ map: pullupBannerTexture, roughness: 0.42, side: THREE.FrontSide }),
+      bannerBlank: new THREE.MeshStandardMaterial({ color: 0xf7f7f3, roughness: 0.55, side: THREE.FrontSide }),
+      signGreen: new THREE.MeshStandardMaterial({ color: 0x18a878, roughness: 0.5 }),
+      backImage: new THREE.MeshStandardMaterial({ map: backWallTexture, roughness: 0.52 })
+    };
+
+    const activeLights = [];
+    const clock = new THREE.Clock();
+    const firstPerson = {
+      enabled: false,
+      yaw: 0,
+      pitch: 0,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      keys: new Set(),
+      height: 1.75,
+      bounds: { minX: -2.72, maxX: 2.72, minZ: -2.72, maxZ: 2.72 }
+    };
+    const dimensionGroup = new THREE.Group();
+    dimensionGroup.name = "尺寸标注";
+    scene.add(dimensionGroup);
+
+    addLights();
+    buildBooth();
+    buildDimensions();
+    bindUi();
+    animate();
+
+    window.__boothStats = () => ({
+      ready: Boolean(window.__boothReady),
+      objects: scene.children.length,
+      triangles: renderer.info.render.triangles,
+      calls: renderer.info.render.calls,
+      canvas: {
+        width: renderer.domElement.width,
+        height: renderer.domElement.height
+      }
+    });
+
+    function addLights() {
+      const hemi = new THREE.HemisphereLight(0xffffff, 0xb8bec4, 1.18);
+      hemi.name = "展馆环境反射光";
+      scene.add(hemi);
+
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.name = "展馆大范围基础主光";
+      key.position.set(-1.8, 9, 1.6);
+      key.castShadow = false;
+      key.userData.baseIntensity = key.intensity;
+      scene.add(key);
+      activeLights.push(key);
+
+      const hallLampPositions = [
+        [-4.2, 5.2, -4.2],
+        [0, 5.2, -4.2],
+        [4.2, 5.2, -4.2],
+        [-4.2, 5.2, 0],
+        [0, 5.2, 0],
+        [4.2, 5.2, 0],
+        [-4.2, 5.2, 4.2],
+        [0, 5.2, 4.2],
+        [4.2, 5.2, 4.2]
+      ];
+
+      hallLampPositions.forEach((pos) => {
+        const lamp = new THREE.Group();
+        lamp.name = "展馆内外天花主灯";
+        lamp.position.set(pos[0], pos[1], pos[2]);
+        const panel = new THREE.Mesh(
+          new THREE.BoxGeometry(0.72, 0.035, 0.42),
+          new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 1.35, roughness: 0.18 })
+        );
+        panel.castShadow = false;
+        lamp.add(panel);
+
+        const downLight = new THREE.SpotLight(0xffffff, 0.95, 8.8, Math.PI / 3.6, 0.72, 0.95);
+        downLight.name = "展馆天花主光";
+        downLight.position.set(0, -0.03, 0);
+        downLight.target.position.set(0, -5.2, 0);
+        downLight.castShadow = false;
+        downLight.userData.baseIntensity = downLight.intensity;
+        lamp.add(downLight);
+        lamp.add(downLight.target);
+        activeLights.push(downLight);
+        scene.add(lamp);
+      });
+    }
+
+    function buildBooth() {
+      addFloor();
+      addBackWall();
+      addFascia();
+      addPostsAndRails();
+      addSideRacks("left");
+      addSideRacks("right");
+      addFrontCounters();
+      addPullupBanner();
+    }
+
+    function addFloor() {
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(booth.width, booth.depth), materials.floor);
+      floor.name = "6m x 6m 灰色地毯地面";
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      scene.add(floor);
+
+      const grid = new THREE.GridHelper(booth.width, 6, 0x8f949a, 0xbfc3c7);
+      grid.position.y = 0.006;
+      grid.material.transparent = true;
+      grid.material.opacity = 0.22;
+      scene.add(grid);
+
+      const borderPoints = [
+        [-3, 0.015, -3],
+        [3, 0.015, -3],
+        [3, 0.015, 3],
+        [-3, 0.015, 3],
+        [-3, 0.015, -3]
+      ].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+      const border = new THREE.Line(new THREE.BufferGeometry().setFromPoints(borderPoints), materials.floorLine);
+      border.name = "6m x 6m 边界线";
+      scene.add(border);
+    }
+
+    function addBackWall() {
+      addBox("背墙结构", [6.05, booth.backWallHeight, 0.08], [0, booth.backWallHeight / 2, -3.04], materials.wallWhite);
+
+      const backImage = new THREE.Mesh(new THREE.PlaneGeometry(6, booth.backWallHeight), materials.backImage);
+      backImage.name = "背板喷绘";
+      backImage.position.set(0, booth.backWallHeight / 2, -2.988);
+      backImage.receiveShadow = true;
+      scene.add(backImage);
+
+      addBox("背墙左包边", [0.06, booth.backWallHeight + 0.08, 0.1], [-3.03, booth.backWallHeight / 2, -2.98], materials.aluminum);
+      addBox("背墙右包边", [0.06, booth.backWallHeight + 0.08, 0.1], [3.03, booth.backWallHeight / 2, -2.98], materials.aluminum);
+      addBox("背墙上包边", [6.08, 0.06, 0.1], [0, booth.backWallHeight + 0.03, -2.98], materials.aluminum);
+    }
+
+    function addFascia() {
+      const signTexture = makeSignTexture("front");
+      const sideTexture = makeSignTexture("side");
+      const backTexture = makeSignTexture("back");
+
+      addBox("正面绿色门头主体", [6.1, booth.fasciaHeight, 0.1], [0, booth.fasciaCenterY, 3.04], materials.signGreen);
+      addTexturedPanel("正面门头文字", [6, booth.fasciaHeight], [0, booth.fasciaCenterY, 3.096], [0, 0, 0], signTexture);
+
+      addBox("背面绿色门头主体", [6.1, booth.fasciaHeight, 0.1], [0, booth.fasciaCenterY, -3.08], materials.signGreen);
+      addTexturedPanel("背面门头文字", [6, booth.fasciaHeight], [0, booth.fasciaCenterY, -3.136], [0, Math.PI, 0], backTexture);
+
+      addBox("左侧绿色门头主体", [0.1, booth.fasciaHeight, 6.1], [-3.08, booth.fasciaCenterY, 0], materials.signGreen);
+      addTexturedPanel("左侧门头文字", [6, booth.fasciaHeight], [-3.136, booth.fasciaCenterY, 0], [0, -Math.PI / 2, 0], sideTexture);
+
+      addBox("右侧绿色门头主体", [0.1, booth.fasciaHeight, 6.1], [3.08, booth.fasciaCenterY, 0], materials.signGreen);
+      addTexturedPanel("右侧门头文字", [6, booth.fasciaHeight], [3.136, booth.fasciaCenterY, 0], [0, Math.PI / 2, 0], sideTexture);
+
+      const railY = [booth.fasciaCenterY - booth.fasciaHeight / 2 - 0.04, booth.fasciaCenterY + booth.fasciaHeight / 2 + 0.04];
+      railY.forEach((y) => {
+        addBox("正面门头白色边框", [6.18, 0.055, 0.12], [0, y, 3.1], materials.wallWhite);
+        addBox("背面门头白色边框", [6.18, 0.055, 0.12], [0, y, -3.1], materials.wallWhite);
+        addBox("左侧门头白色边框", [0.12, 0.055, 6.18], [-3.1, y, 0], materials.wallWhite);
+        addBox("右侧门头白色边框", [0.12, 0.055, 6.18], [3.1, y, 0], materials.wallWhite);
+      });
+
+    }
+
+    function addPostsAndRails() {
+      const postPositions = [
+        [-3, -3],
+        [3, -3],
+        [-3, 0],
+        [3, 0],
+        [-3, 3],
+        [3, 3]
+      ];
+
+      postPositions.forEach(([x, z]) => {
+        addBox("铝合金支柱", [0.075, booth.height, 0.075], [x, booth.height / 2, z], materials.aluminum);
+      });
+
+      addBox("顶部前梁", [6.15, 0.06, 0.08], [0, booth.height, 3], materials.aluminum);
+      addBox("顶部后梁", [6.15, 0.06, 0.08], [0, booth.height, -3], materials.aluminum);
+      addBox("顶部左梁", [0.08, 0.06, 6.15], [-3, booth.height, 0], materials.aluminum);
+      addBox("顶部右梁", [0.08, 0.06, 6.15], [3, booth.height, 0], materials.aluminum);
+    }
+
+    function addSideRacks(side) {
+      const sideDirection = side === "left" ? 1 : -1;
+      const sideEdgeX = side === "left" ? -2.94 : 2.94;
+      const centerX = sideEdgeX + sideDirection * booth.rackLength / 2;
+      const outwardZ = 1;
+      const pegTexture = makePegboardTexture();
+      const pegMat = new THREE.MeshStandardMaterial({ map: pegTexture, color: 0x111317, roughness: 0.55, metalness: 0.05 });
+
+      for (let i = 0; i < 4; i += 1) {
+        const rackHeight = side === "right" && i === 3 ? 2 : booth.rackHeight;
+        const rackStartZ = -2.98 + i * (booth.rackLength + booth.rackGap);
+        const z = rackStartZ + booth.rackLength / 2;
+        const rack = new THREE.Group();
+        rack.name = `${side === "left" ? "左侧" : "右侧"}第 ${i + 1} 个外向旋转展架`;
+
+        const board = new THREE.Mesh(new THREE.BoxGeometry(booth.rackLength, rackHeight, 0.055), materials.darkRack);
+        board.position.set(centerX, rackHeight / 2, z);
+        board.castShadow = true;
+        board.receiveShadow = true;
+        rack.add(board);
+
+        const pegFace = new THREE.Mesh(new THREE.PlaneGeometry(booth.rackLength * 0.92, rackHeight * 0.88), pegMat);
+        pegFace.position.set(centerX, rackHeight * 0.52, z + outwardZ * 0.031);
+        rack.add(pegFace);
+
+        const base = new THREE.Mesh(new THREE.BoxGeometry(booth.rackLength, 0.08, booth.rackDepth), materials.darkRack);
+        base.position.set(centerX, 0.04, z + outwardZ * booth.rackDepth / 2);
+        base.castShadow = true;
+        base.receiveShadow = true;
+        rack.add(base);
+
+        addRackFrame(rack, centerX, z, rackHeight);
+        addHooksAndSamples(rack, centerX, z, outwardZ, i, rackHeight);
+        if (i < 3 || (side === "left" && i === 3)) {
+          addLightBox(rack, centerX, z, outwardZ, rackHeight);
+        }
+
+        scene.add(rack);
+      }
+    }
+
+    function addRackFrame(rack, centerX, centerZ, rackHeight) {
+      const railGeo = new THREE.BoxGeometry(0.035, rackHeight + 0.08, 0.055);
+      const sideRailOffset = booth.rackLength / 2 - 0.045;
+      [-sideRailOffset, sideRailOffset].forEach((offset) => {
+        const rail = new THREE.Mesh(railGeo, materials.rackEdge);
+        rail.position.set(centerX + offset, rackHeight / 2, centerZ);
+        rail.castShadow = true;
+        rack.add(rail);
+      });
+
+      const topRail = new THREE.Mesh(new THREE.BoxGeometry(booth.rackLength, 0.04, 0.06), materials.rackEdge);
+      topRail.position.set(centerX, rackHeight + 0.02, centerZ);
+      rack.add(topRail);
+    }
+
+    function addHooksAndSamples(rack, centerX, centerZ, outwardZ, rackIndex, rackHeight) {
+      const hookGeo = new THREE.CylinderGeometry(0.007, 0.007, 0.22, 10);
+      const colors = [0xe34747, 0xf1b83a, 0x21a37a, 0x2d67b8, 0x101010, 0xf1f1e8, 0xcc4f88, 0x7c68b8];
+      const xSlots = [-0.44, -0.16, 0.16, 0.44];
+      const ySlots = [0.52, 0.78, 1.04, 1.3, 1.56].filter((y) => y < rackHeight - 0.08);
+      if (rackHeight > 1.85) ySlots.push(1.82);
+
+      ySlots.forEach((y, row) => {
+        xSlots.forEach((offset, col) => {
+          const hook = new THREE.Mesh(hookGeo, materials.hook);
+          hook.rotation.x = Math.PI / 2;
+          hook.position.set(centerX + offset, y, centerZ + outwardZ * 0.12);
+          hook.castShadow = true;
+          rack.add(hook);
+
+          if ((row + col + rackIndex) % 2 === 0) {
+            const stripHeight = 0.2 + ((row + col) % 3) * 0.06;
+            const stripMat = new THREE.MeshStandardMaterial({
+              color: colors[(row * 3 + col + rackIndex) % colors.length],
+              roughness: 0.68,
+              metalness: 0.02
+            });
+            const strip = new THREE.Mesh(new THREE.BoxGeometry(0.042, stripHeight, 0.018), stripMat);
+            strip.position.set(centerX + offset, y - stripHeight / 2 - 0.01, centerZ + outwardZ * 0.22);
+            strip.castShadow = true;
+            rack.add(strip);
+          }
+        });
+      });
+    }
+
+    function addLightBox(rack, centerX, centerZ, outwardZ, rackHeight) {
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(booth.rackLength, booth.lightboxHeight, booth.lightboxDepth),
+        materials.lightBoxShell
+      );
+      box.name = "发光灯箱 1.22m x 0.15m x 0.3m";
+      box.position.set(centerX, rackHeight + booth.lightboxHeight / 2 + 0.04, centerZ + outwardZ * booth.lightboxDepth / 2);
+      box.castShadow = true;
+      rack.add(box);
+
+      const glowingFace = new THREE.Mesh(
+        new THREE.PlaneGeometry(booth.rackLength, booth.lightboxHeight),
+        materials.lightBoxFace
+      );
+      glowingFace.name = "灯箱内侧发光面";
+      glowingFace.position.set(centerX, rackHeight + booth.lightboxHeight / 2 + 0.04, centerZ + outwardZ * (booth.lightboxDepth + 0.004));
+      rack.add(glowingFace);
+
+      const text = new THREE.Mesh(
+        new THREE.PlaneGeometry(booth.rackLength * 0.9, booth.lightboxHeight * 0.64),
+        new THREE.MeshBasicMaterial({ map: makeLightboxTexture(), transparent: true, side: THREE.FrontSide })
+      );
+      text.name = "灯箱深蓝公司名";
+      text.position.set(centerX, rackHeight + booth.lightboxHeight / 2 + 0.04, centerZ + outwardZ * (booth.lightboxDepth + 0.007));
+      rack.add(text);
+
+    }
+
+    function addFrontCounters() {
+      const counterZ = 2.79;
+      addCounter("左侧前展台", -booth.counterLength / 2, counterZ, "烟台市大合兴", "right");
+      addCounter("右侧前展台", booth.counterLength / 2, counterZ, "织带有限公司", "left");
+    }
+
+    function addCounter(name, centerX, centerZ, label, align) {
+      const group = new THREE.Group();
+      group.name = name;
+
+      const body = new THREE.Mesh(
+        new THREE.BoxGeometry(booth.counterLength, booth.counterHeight, booth.counterDepth),
+        materials.counter
+      );
+      body.position.set(centerX, booth.counterHeight / 2, centerZ);
+      body.castShadow = true;
+      body.receiveShadow = true;
+      group.add(body);
+
+      const frontText = new THREE.Mesh(
+        new THREE.PlaneGeometry(booth.counterLength * 0.94, 0.28),
+        new THREE.MeshBasicMaterial({ map: makeCounterTextTexture(label, align), transparent: true })
+      );
+      frontText.name = `${name} 深蓝文字`;
+      frontText.position.set(centerX, 0.51, centerZ + booth.counterDepth / 2 + 0.006);
+      group.add(frontText);
+
+      const prism = new THREE.Mesh(createTriangularPrismGeometry(1.14, booth.counterDepth, 0.345), materials.counterTop);
+      prism.name = `${name} 三棱柱斜面`;
+      prism.position.set(centerX, booth.counterHeight, centerZ);
+      prism.castShadow = true;
+      prism.receiveShadow = true;
+      group.add(prism);
+
+      addCounterLightFrame(group, centerX, centerZ);
+      scene.add(group);
+    }
+
+    function addCounterLightFrame(group, centerX, centerZ) {
+      const frameMat = materials.frameWhite;
+      const thickness = 0.03;
+      const frameHeight = 0.7;
+      const frameTopY = booth.counterHeight + frameHeight;
+      const frameCenterY = booth.counterHeight + frameHeight / 2;
+      const halfSpan = booth.counterLength / 2 - thickness / 2;
+
+      [-halfSpan, halfSpan].forEach((offset) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(thickness, frameHeight, thickness), frameMat);
+        post.name = "展台灯架立柱";
+        post.position.set(centerX + offset, frameCenterY, centerZ);
+        post.castShadow = true;
+        group.add(post);
+      });
+
+      const topBar = new THREE.Mesh(new THREE.BoxGeometry(booth.counterLength, thickness, thickness), frameMat);
+      topBar.name = "展台灯架顶边";
+      topBar.position.set(centerX, frameTopY, centerZ);
+      topBar.castShadow = true;
+      group.add(topBar);
+
+      [-0.35, 0, 0.35].forEach((offset) => {
+        const lampBody = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.035, 0.035, 0.23, 24),
+          materials.lampBlack
+        );
+        lampBody.name = "展台朝下灯";
+        lampBody.position.set(centerX + offset, frameTopY - 0.115, centerZ);
+        lampBody.castShadow = true;
+        group.add(lampBody);
+
+        const beam = new THREE.SpotLight(0xffffff, 0.55, 1.7, Math.PI / 5.6, 0.55, 1.5);
+        beam.position.set(centerX + offset, frameTopY - 0.23, centerZ);
+        beam.target.position.set(centerX + offset, booth.counterHeight + 0.1, centerZ);
+        beam.castShadow = true;
+        beam.shadow.mapSize.set(512, 512);
+        beam.userData.baseIntensity = beam.intensity;
+        group.add(beam);
+        group.add(beam.target);
+        activeLights.push(beam);
+      });
+    }
+
+    function createTriangularPrismGeometry(length, width, height) {
+      const lx = length / 2;
+      const wz = width / 2;
+      const vertices = new Float32Array([
+        -lx, 0, -wz,
+        -lx, 0, wz,
+        -lx, height, 0,
+        lx, 0, -wz,
+        lx, 0, wz,
+        lx, height, 0
+      ]);
+      const indices = [
+        0, 3, 4, 0, 4, 1,
+        0, 2, 5, 0, 5, 3,
+        1, 4, 5, 1, 5, 2,
+        0, 1, 2,
+        3, 5, 4
+      ];
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute("position", new THREE.BufferAttribute(vertices, 3));
+      geometry.setIndex(indices);
+      geometry.computeVertexNormals();
+      return geometry;
+    }
+
+    function addPullupBanner() {
+      const bannerX = 2.925;
+      const bannerZ = 2.52;
+      const baseHeight = 0.05;
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.14, baseHeight, 0.86), materials.aluminum);
+      base.name = "易拉宝底座";
+      base.position.set(bannerX, baseHeight / 2, bannerZ);
+      base.castShadow = true;
+      base.receiveShadow = true;
+      scene.add(base);
+
+      const poster = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.8), materials.bannerImage);
+      poster.name = "右侧朝外抽拉式易拉宝海报";
+      poster.position.set(bannerX + 0.073, baseHeight + 0.9, bannerZ);
+      poster.rotation.y = Math.PI / 2;
+      poster.castShadow = true;
+      scene.add(poster);
+
+      const blankBack = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 1.8), materials.bannerBlank);
+      blankBack.name = "易拉宝朝展位内侧空白面";
+      blankBack.position.set(bannerX + 0.069, baseHeight + 0.9, bannerZ);
+      blankBack.rotation.y = -Math.PI / 2;
+      blankBack.castShadow = true;
+      scene.add(blankBack);
+
+      [-0.36, 0.36].forEach((offset) => {
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 1.86, 14), materials.aluminum);
+        pole.name = "易拉宝支撑杆";
+        pole.position.set(bannerX + 0.052, baseHeight + 0.93, bannerZ + offset);
+        pole.castShadow = true;
+        scene.add(pole);
+      });
+    }
+
+    function buildDimensions() {
+      const mat = new THREE.LineBasicMaterial({ color: 0x0d815c, transparent: true, opacity: 0.9 });
+      addDimensionLine([[-3, 0.035, 3.23], [3, 0.035, 3.23]], mat);
+      dimensionGroup.add(makeLabelSprite("6 m", [0, 0.16, 3.45], "#0d815c"));
+
+      addDimensionLine([[3.23, 0.035, -3], [3.23, 0.035, 3]], mat);
+      dimensionGroup.add(makeLabelSprite("6 m", [3.45, 0.16, 0], "#0d815c"));
+
+      addDimensionLine([[-3.28, 0, -3], [-3.28, booth.height, -3]], mat);
+      dimensionGroup.add(makeLabelSprite("3.5 m", [-3.48, 1.78, -3], "#0d815c"));
+
+      addDimensionLine([[-2.95, 0, -2.86], [-2.95, booth.backWallHeight, -2.86]], mat);
+      dimensionGroup.add(makeLabelSprite("背墙 2.5 m", [-2.58, 1.25, -2.78], "#0d815c"));
+    }
+
+    function addDimensionLine(points, material) {
+      const line = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(points.map(([x, y, z]) => new THREE.Vector3(x, y, z))),
+        material
+      );
+      dimensionGroup.add(line);
+
+      points.forEach(([x, y, z]) => {
+        const tick = new THREE.Mesh(
+          new THREE.SphereGeometry(0.035, 14, 10),
+          new THREE.MeshBasicMaterial({ color: 0x0d815c })
+        );
+        tick.position.set(x, y, z);
+        dimensionGroup.add(tick);
+      });
+    }
+
+    function addTexturedPanel(name, size, position, rotation, texture) {
+      const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, side: THREE.FrontSide });
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(size[0], size[1]), material);
+      panel.name = name;
+      panel.position.set(position[0], position[1], position[2]);
+      panel.rotation.set(rotation[0], rotation[1], rotation[2]);
+      scene.add(panel);
+      return panel;
+    }
+
+    function addBox(name, size, position, material) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2]), material);
+      mesh.name = name;
+      mesh.position.set(position[0], position[1], position[2]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+      return mesh;
+    }
+
+    function makeLightboxTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1536;
+      canvas.height = 360;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = brandBlue;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      fitText(ctx, "烟台市大合兴织带有限公司", canvas.width - 120, 122, 62, 900);
+      ctx.fillText("烟台市大合兴织带有限公司", canvas.width / 2, canvas.height / 2 + 4);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = maxAnisotropy;
+      return texture;
+    }
+
+    function makeCounterTextTexture(text, align) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1024;
+      canvas.height = 260;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = brandBlue;
+      ctx.textBaseline = "middle";
+      ctx.textAlign = align;
+      fitText(ctx, text, canvas.width - 80, 116, 54, 900);
+      const x = align === "right" ? canvas.width - 18 : 18;
+      ctx.fillText(text, x, canvas.height / 2 + 4);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = maxAnisotropy;
+      return texture;
+    }
+
+    function makeSignTexture(kind) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 2048;
+      canvas.height = 420;
+      const ctx = canvas.getContext("2d");
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, "#1ab37c");
+      gradient.addColorStop(0.55, "#18a774");
+      gradient.addColorStop(1, "#0e8d67");
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = "#eafff7";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(-80, canvas.height * 0.74);
+      ctx.bezierCurveTo(canvas.width * 0.24, canvas.height * 0.92, canvas.width * 0.58, canvas.height * 0.22, canvas.width + 80, canvas.height * 0.38);
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      ctx.strokeStyle = "rgba(255,255,255,0.72)";
+      ctx.lineWidth = 7;
+      ctx.strokeRect(26, 24, canvas.width - 52, canvas.height - 48);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "middle";
+      ctx.textAlign = "center";
+      fitText(ctx, "烟台市大合兴织带有限公司", kind === "front" ? 1260 : 1320, 118, 56, 900);
+      ctx.fillText("烟台市大合兴织带有限公司", canvas.width * 0.46, canvas.height * 0.56);
+
+      ctx.textAlign = "right";
+      fitText(ctx, "展位号 B3-560", 360, 54, 32, 500);
+      ctx.fillText("展位号 B3-560", canvas.width - 92, canvas.height * 0.25);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = maxAnisotropy;
+      return texture;
+    }
+
+    function makePegboardTexture() {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#0b0d10";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "#2d333a";
+      for (let y = 18; y < canvas.height; y += 22) {
+        for (let x = 18; x < canvas.width; x += 22) {
+          ctx.beginPath();
+          ctx.arc(x, y, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(0, 0, 12, canvas.height);
+      ctx.fillRect(canvas.width - 12, 0, 12, canvas.height);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.wrapS = THREE.RepeatWrapping;
+      texture.wrapT = THREE.RepeatWrapping;
+      texture.repeat.set(1.2, 2.4);
+      texture.anisotropy = maxAnisotropy;
+      return texture;
+    }
+
+    function makeLabelSprite(text, position, color) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 160;
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      roundRect(ctx, 28, 36, 456, 88, 20);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(13,129,92,0.4)";
+      ctx.lineWidth = 4;
+      roundRect(ctx, 28, 36, 456, 88, 20);
+      ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.font = "700 52px Microsoft YaHei, Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, canvas.width / 2, canvas.height / 2 + 2);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture, transparent: true }));
+      sprite.position.set(position[0], position[1], position[2]);
+      sprite.scale.set(0.86, 0.27, 1);
+      return sprite;
+    }
+
+    function fitText(ctx, text, maxWidth, maxSize, minSize, weight) {
+      let size = maxSize;
+      do {
+        ctx.font = `${weight} ${size}px Microsoft YaHei, PingFang SC, Arial`;
+        if (ctx.measureText(text).width <= maxWidth) break;
+        size -= 2;
+      } while (size > minSize);
+      return size;
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + width, y, x + width, y + height, radius);
+      ctx.arcTo(x + width, y + height, x, y + height, radius);
+      ctx.arcTo(x, y + height, x, y, radius);
+      ctx.arcTo(x, y, x + width, y, radius);
+      ctx.closePath();
+    }
+
+    function bindUi() {
+      viewButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          viewButtons.forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          setView(button.dataset.view);
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        viewButtons.forEach((item) => item.classList.remove("active"));
+        document.querySelector("[data-view='front']").classList.add("active");
+        setView("front");
+      });
+
+      lightsToggle.addEventListener("change", () => {
+        const on = lightsToggle.checked;
+        activeLights.forEach((light) => {
+          light.intensity = on ? light.userData.baseIntensity : 0;
+        });
+        materials.lightBoxFace.emissiveIntensity = on ? 1.75 : 0.18;
+      });
+
+      dimsToggle.addEventListener("change", () => {
+        dimensionGroup.visible = dimsToggle.checked;
+      });
+
+      const moveKeys = new Set(["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "KeyQ", "KeyE"]);
+      window.addEventListener("keydown", (event) => {
+        if (!firstPerson.enabled || !moveKeys.has(event.code)) return;
+        firstPerson.keys.add(event.code);
+        event.preventDefault();
+      });
+
+      window.addEventListener("keyup", (event) => {
+        firstPerson.keys.delete(event.code);
+      });
+
+      renderer.domElement.addEventListener("mousedown", (event) => {
+        if (!firstPerson.enabled) return;
+        firstPerson.dragging = true;
+        firstPerson.lastX = event.clientX;
+        firstPerson.lastY = event.clientY;
+        renderer.domElement.focus();
+      });
+
+      window.addEventListener("mousemove", (event) => {
+        if (!firstPerson.enabled || !firstPerson.dragging) return;
+        const dx = event.clientX - firstPerson.lastX;
+        const dy = event.clientY - firstPerson.lastY;
+        firstPerson.lastX = event.clientX;
+        firstPerson.lastY = event.clientY;
+        firstPerson.yaw -= dx * 0.004;
+        firstPerson.pitch = THREE.MathUtils.clamp(firstPerson.pitch - dy * 0.003, -0.82, 0.82);
+        updateFirstPersonCamera();
+      });
+
+      window.addEventListener("mouseup", () => {
+        firstPerson.dragging = false;
+      });
+    }
+
+    function setView(name) {
+      if (name === "inside") {
+        enterFirstPersonView();
+        return;
+      }
+      exitFirstPersonView();
+      configureOrbitControls(name === "free");
+      const views = {
+        front: { position: [4.8, 2.7, 6.7], target: [0, 1.55, 0.1] },
+        corner: { position: [6.5, 3.1, 4.2], target: [0, 1.55, -0.6] },
+        top: { position: [0.05, 9.2, 0.05], target: [0, 0.1, 0] },
+        free: { position: [4.2, 2.2, 4.3], target: [0, 1.35, 0] }
+      };
+      const next = views[name] || views.front;
+      tweenCamera(new THREE.Vector3(...next.position), new THREE.Vector3(...next.target));
+    }
+
+    function configureOrbitControls(isFree) {
+      controls.enabled = true;
+      controls.enablePan = true;
+      controls.enableZoom = true;
+      controls.enableRotate = true;
+      controls.screenSpacePanning = true;
+      controls.minDistance = isFree ? 0.45 : 2.2;
+      controls.maxDistance = isFree ? 18 : 12;
+      controls.minPolarAngle = isFree ? 0.03 : 0;
+      controls.maxPolarAngle = isFree ? Math.PI * 0.92 : Math.PI * 0.48;
+      controls.panSpeed = isFree ? 0.9 : 0.55;
+      controls.zoomSpeed = isFree ? 0.9 : 0.75;
+      controls.rotateSpeed = isFree ? 0.82 : 0.62;
+    }
+
+    function enterFirstPersonView() {
+      firstPerson.enabled = true;
+      firstPerson.keys.clear();
+      firstPerson.dragging = false;
+      firstPerson.yaw = 0;
+      firstPerson.pitch = 0;
+      controls.enabled = false;
+      camera.position.set(0, firstPerson.height, 2.28);
+      updateFirstPersonCamera();
+      renderer.domElement.focus();
+    }
+
+    function exitFirstPersonView() {
+      if (!firstPerson.enabled) return;
+      firstPerson.enabled = false;
+      firstPerson.keys.clear();
+      firstPerson.dragging = false;
+      configureOrbitControls(false);
+    }
+
+    function updateFirstPerson(delta = 0) {
+      const turnSpeed = 1.55;
+      if (firstPerson.keys.has("ArrowLeft") || firstPerson.keys.has("KeyQ")) firstPerson.yaw += turnSpeed * delta;
+      if (firstPerson.keys.has("ArrowRight") || firstPerson.keys.has("KeyE")) firstPerson.yaw -= turnSpeed * delta;
+
+      const forward = new THREE.Vector3(Math.sin(firstPerson.yaw), 0, -Math.cos(firstPerson.yaw));
+      const right = new THREE.Vector3(forward.z * -1, 0, forward.x);
+      const move = new THREE.Vector3();
+
+      if (firstPerson.keys.has("KeyW") || firstPerson.keys.has("ArrowUp")) move.add(forward);
+      if (firstPerson.keys.has("KeyS") || firstPerson.keys.has("ArrowDown")) move.sub(forward);
+      if (firstPerson.keys.has("KeyA")) move.sub(right);
+      if (firstPerson.keys.has("KeyD")) move.add(right);
+
+      if (move.lengthSq() > 0) {
+        move.normalize().multiplyScalar(2.15 * delta);
+        camera.position.add(move);
+        camera.position.x = THREE.MathUtils.clamp(camera.position.x, firstPerson.bounds.minX, firstPerson.bounds.maxX);
+        camera.position.z = THREE.MathUtils.clamp(camera.position.z, firstPerson.bounds.minZ, firstPerson.bounds.maxZ);
+      }
+
+      camera.position.y = firstPerson.height;
+      updateFirstPersonCamera();
+    }
+
+    function updateFirstPersonCamera() {
+      const look = new THREE.Vector3(
+        Math.sin(firstPerson.yaw) * Math.cos(firstPerson.pitch),
+        Math.sin(firstPerson.pitch),
+        -Math.cos(firstPerson.yaw) * Math.cos(firstPerson.pitch)
+      );
+      const target = camera.position.clone().add(look);
+      camera.lookAt(target);
+      controls.target.copy(target);
+    }
+
+    function tweenCamera(nextPosition, nextTarget) {
+      const startPosition = camera.position.clone();
+      const startTarget = controls.target.clone();
+      const start = performance.now();
+      const duration = 680;
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+      function step(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const e = ease(t);
+        camera.position.lerpVectors(startPosition, nextPosition, e);
+        controls.target.lerpVectors(startTarget, nextTarget, e);
+        controls.update();
+        if (t < 1) requestAnimationFrame(step);
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const delta = Math.min(clock.getDelta(), 0.06);
+      if (firstPerson.enabled) {
+        updateFirstPerson(delta);
+      } else {
+        controls.update();
+      }
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+      camera.aspect = sceneHost.clientWidth / sceneHost.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(sceneHost.clientWidth, sceneHost.clientHeight);
+    });
+  </script>
+</body>
+</html>
